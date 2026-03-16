@@ -1,0 +1,14 @@
+model5_no_cleaning:
+  train_file: data/train_raw.xlsx
+  test_file: data/test_public.xlsx
+  architecture: sequence_baseline
+  notes: generic_baseline
+
+random_forest:
+  train_file: data/train_processed.xlsx
+  test_file: data/test_public.xlsx
+  n_estimators: 200
+  max_depth: 16
+  min_samples_split: 4
+  min_samples_leaf: 2
+  random_state: 33

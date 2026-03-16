@@ -1,0 +1,28 @@
+data:
+  train_file: data/train_processed.csv
+  test_file: data/test_public.csv
+  feature_cols: [Wspd, Wdir, Etmp]
+  target_col: Patv
+
+rf:
+  n_estimators: 200
+  max_depth: 16
+  min_samples_split: 4
+  min_samples_leaf: 2
+
+sequence_models:
+  seq_length: 24
+  hidden_size: 64
+  cnn_out_channels: 32
+  kernel_size: 3
+  epochs: 30
+  batch_size: 32
+  learning_rate: 0.001
+  recurrent_dropout: 0.2
+
+transformer:
+  d_model: 64
+  nhead: 4
+  num_layers: 2
+  dim_feedforward: 128
+  dropout: 0.2

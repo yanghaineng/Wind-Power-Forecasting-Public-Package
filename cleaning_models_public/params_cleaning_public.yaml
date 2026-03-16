@@ -1,0 +1,17 @@
+data:
+  input_file: data/raw_power.csv
+  wind_col: Wspd
+  power_col: Patv
+
+iqr:
+  q_low: 0.25
+  q_high: 0.75
+  k: 1.5
+
+density:
+  bins: 40
+  min_bin_count: 5
+
+svm:
+  nu: 0.05
+  gamma: scale

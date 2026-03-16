@@ -1,0 +1,30 @@
+{
+  "project": "Wind Power Forecasting",
+  "release_type": "public_release",
+  "version": "v1.0.0-public",
+  "date": "2026-03-16",
+  "dataset": {
+    "name": "Public wind power dataset (Baidu AI Studio)",
+    "sampling_interval_minutes": 15,
+    "target": "Patv",
+    "features": ["Wspd", "Wdir", "Etmp"]
+  },
+  "split_policy": {
+    "train_protected": "data/train_processed.xlsx",
+    "train_baseline_5": "data/train_raw.xlsx",
+    "test_all": "data/test_public.xlsx",
+    "note": "RF is evaluated on time-aligned intersection with deep models"
+  },
+  "reproducibility": {
+    "seed": 33,
+    "metrics": ["MSE", "RMSE", "MAE", "R2"],
+    "device": "cuda/cpu fallback",
+    "determinism_note": "Minor floating-point variance may occur across hardware"
+  },
+  "ip_protection": {
+    "protected_core_source": "protected",
+    "public_interfaces": "released",
+    "cleaning_baselines": "released",
+    "prediction_baselines": "released"
+  }
+}

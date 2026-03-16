@@ -1,0 +1,29 @@
+experiment:
+  model_name: protected_method
+  seed: 33
+  seq_length: 24
+  target: Patv
+  features: [Wspd, Wdir, Etmp]
+
+data:
+  train_file: data/train_processed.xlsx
+  test_file: data/test_public.xlsx
+  preprocessing:
+    method: protected_pipeline
+    interpolation: true
+
+model:
+  backbone: protected_sequence
+  params_ref: protected
+
+optimization:
+  optimizer: Adam
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 50
+
+metrics:
+  - MSE
+  - RMSE
+  - MAE
+  - R2

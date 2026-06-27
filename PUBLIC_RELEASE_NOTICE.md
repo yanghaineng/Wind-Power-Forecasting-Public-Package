@@ -8,6 +8,8 @@ To prevent direct extraction of claim-critical technical details, only the core 
 
 - Experiment settings and hyperparameters.
 - Data split policy and preprocessing protocol.
+- Data schema and local file-placement instructions.
+- Python dependency list for the public scripts.
 - Reproducibility manifest and environment constraints.
 - Cleaning baseline scripts and parameter files.
 - Prediction model scripts and parameter files.
@@ -25,3 +27,7 @@ To prevent direct extraction of claim-critical technical details, only the core 
 - Checksum-based artifact integrity verification.
 - Timestamped release archive and DOI (recommended when publishing).
 - Optional binary-only release for verification (without source internals).
+
+## Review-use boundary
+
+This repository is intended to support manuscript review and reproducibility inspection. It should not be interpreted as a complete public release of the claim-critical protected method while patent protection is pending.

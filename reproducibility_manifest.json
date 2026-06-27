@@ -1,28 +1,35 @@
 {
   "project": "Wind Power Forecasting",
   "release_type": "public_release",
-  "version": "v1.0.0-public",
-  "date": "2026-03-16",
+  "version": "v1.0.1-public-review",
+  "date": "2026-06-27",
   "dataset": {
-    "name": "Public wind power dataset (Baidu AI Studio)",
+    "name": "Public wind power dataset (Baidu AI Studio) or user-owned compatible wind-power data",
     "sampling_interval_minutes": 15,
     "target": "Patv",
-    "features": ["Wspd", "Wdir", "Etmp"]
+    "features": ["Wspd", "Wdir", "Etmp"],
+    "schema_file": "DATA_SCHEMA.md"
   },
   "split_policy": {
-    "train_protected": "data/train_processed.xlsx",
-    "train_baseline_5": "data/train_raw.xlsx",
-    "test_all": "data/test_public.xlsx",
-    "note": "RF is evaluated on time-aligned intersection with deep models"
+    "train_protected": "data/train_processed.csv",
+    "train_baseline_5": "data/train_raw.csv",
+    "test_all": "data/test_public.csv",
+    "note": "Use chronological splitting for time-series forecasting; RF is evaluated on time-aligned intersection with deep models."
   },
   "reproducibility": {
     "seed": 33,
     "metrics": ["MSE", "RMSE", "MAE", "R2"],
+    "requirements_file": "requirements.txt",
+    "data_schema": "DATA_SCHEMA.md",
     "device": "cuda/cpu fallback",
     "determinism_note": "Minor floating-point variance may occur across hardware"
   },
+  "reviewer_materials": {
+    "code_availability_note": "REVIEWER_CODE_AVAILABILITY_NOTE.md",
+    "public_release_notice": "PUBLIC_RELEASE_NOTICE.md"
+  },
   "ip_protection": {
-    "protected_core_source": "protected",
+    "protected_core_source": "protected during patent application",
     "public_interfaces": "released",
     "cleaning_baselines": "released",
     "prediction_baselines": "released"
